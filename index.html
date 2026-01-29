@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta name="robots" content="index, follow">
+<style>
+    .background-container-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999998;display:flex;align-items:center;justify-content:center}
+    .modal-img-custom{width:90%;max-width:550px;border-radius:10px}
+    @media(max-width:768px){.desktop-only{display:none}}
+    @media(min-width:769px){.mobile-only{display:none}}
+    html, body { opacity: 1 !important; visibility: visible !important; display: block !important; }
+</style>
+    <!-- ~/statics/header_meta.php - keep on top -->
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta http-equiv="Expires" content="0" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="theme-color" content="" />
+<meta name="background-color" content="" />
+
+<link rel="icon" href="https://www.survivalmd.org/favicon-16x16.png" type="image/png" sizes='16X16' />
+<link rel="manifest" href="https://www.survivalmd.org/statics/manifest/manifest.json" />
+
+<title>
+    SurvivalMD</title>    <!-- Use this for manifest, usually is in ~/statics/header_scripts.php, but this is not the case -->
+    <script src="https://www.survivalmd.org/statics/js/manifestScript.js"></script>
+
+    <!-- Bootstrap 4.6.2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+    <!-- Bootstrap 3.5.1 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous">
+    </script>
+
+    <!-- Bootstrap 4.6.2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous">
+    </script>
+
+    <!-- Local CSS -->
+    <!-- <link href="https://www.survivalmd.org/css/default.css?v9" rel="stylesheet" type='text/css'> -->
+    <link href="https://www.survivalmd.org/../vsl/css/default_new.css?v2" rel="stylesheet" type='text/css'>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Roboto:400,700,900|IBM+Plex+Sans:400,700|Poppins:400,700&amp;display=swap" />
+    <noscript>
+
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Roboto:400,700,900|IBM+Plex+Sans:400,700|Poppins:400,700&amp;display=swap" />
+    </noscript>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Roboto:400,700,900|IBM+Plex+Sans:400,700|Poppins:400,700&amp;display=swap"
+        media="print" onload="this.onload=null;this.media='all'" />
+
+    <!-- Variables -->
+    
+    <!-- CB Badge -->
+    <script src='//cbtb.clickbank.net/?vendor=survmd1&position=BOTTOM_RIGHT&theme=WHITE'></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-38811368-20"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'UA-38811368-20');
+    </script>
+
+    <script>
+
+    window.bioEp = {
+        // Private variables
+        bgEl: {},
+        popupEl: {},
+        closeBtnEl: {},
+        shown: false,
+        overflowDefault: "visible",
+        transformDefault: "",
+
+        // Popup options
+        width: 400,
+        height: 220,
+        html: "",
+        css: "",
+        fonts: [],
+        delay: 2,
+        showOnDelay: false,
+        cookieExp: 0,
+        showOncePerSession: false,
+        onPopup: null,
+
+        // Object for handling cookies, taken from QuirksMode
+        // http://www.quirksmode.org/js/cookies.html
+        cookieManager: {
+            // Create a cookie
+            create: function(name, value, days, sessionOnly) {
+                var expires = "";
+
+                if(sessionOnly)
+                    expires = "; expires=0"
+                else if(days) {
+                    var date = new Date();
+                    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                    expires = "; expires=" + date.toGMTString();
+                }
+
+                document.cookie = name + "=" + value + expires + "; path=/";
+            },
+
+            // Get the value of a cookie
+            get: function(name) {
+                var nameEQ = name + "=";
+                var ca = document.cookie.split(";");
+
+                for(var i = 0; i < ca.length; i++) {
+                    var c = ca[i];
+                    while (c.charAt(0) == " ") c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+
+                return null;
+            },
+
+            // Delete a cookie
+            erase: function(name) {
+                this.create(name, "", -1);
+            }
+        },
+
+        // Handle the bioep_shown cookie
+        // If present and true, return true
+        // If not present or false, create and return false
+        checkCookie: function() {
+            // Handle cookie reset
+            if(this.cookieExp <= 0) {
+                // Handle showing pop up once per browser session.
+                if(this.showOncePerSession && this.cookieManager.get("bioep_shown_session") == "true")
+                    return true;
+
+                this.cookieManager.erase("bioep_shown");
+                return false;
+            }
+
+            // If cookie is set to true
+            if(this.cookieManager.get("bioep_shown") == "true")
+                return true;
+
+            return false;
+        },
+
+        // Add font stylesheets and CSS for the popup
+        addCSS: function() {
+            // Add font stylesheets
+            for(var i = 0; i < this.fonts.length; i++) {
+                var font = document.createElement("link");
+                font.href = this.fonts[i];
+                font.type = "text/css";
+                font.rel = "stylesheet";
+                document.head.appendChild(font);
+            }
+
+            // Base CSS styles for the popup
+            var css = document.createTextNode(
+                "#bio_ep_bg {display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #000; opacity: 0.3; z-index: 10001;}" +
+                "#bio_ep {display: none; position: fixed; width: " + this.width + "px; height: " + this.height + "px; font-family: 'Titillium Web', sans-serif; font-size: 16px; left: 50%; top: 50%; transform: translateX(-50%) translateY(-50%); -webkit-transform: translateX(-50%) translateY(-50%); -ms-transform: translateX(-50%) translateY(-50%); background-color: #fff; box-shadow: 0px 1px 4px 0 rgba(0,0,0,0.5); z-index: 10002;}" +
+                "#bio_ep_close {position: absolute; left: 100%; margin: -8px 0 0 -12px; width: 20px; height: 20px; color: #fff; font-size: 12px; font-weight: bold; text-align: center; border-radius: 50%; background-color: #5c5c5c; cursor: pointer;}" +
+                this.css
+            );
+
+            // Create the style element
+            var style = document.createElement("style");
+            style.type = "text/css";
+            style.appendChild(css);
+
+            // Insert it before other existing style
+            // elements so user CSS isn't overwritten
+            document.head.insertBefore(style, document.getElementsByTagName("style")[0]);
+        },
+
+        // Add the popup to the page
+        addPopup: function() {
+            // Add the background div
+            this.bgEl = document.createElement("div");
+            this.bgEl.id = "bio_ep_bg";
+            document.body.appendChild(this.bgEl);
+
+            // Add the popup
+            if(document.getElementById("bio_ep"))
+                this.popupEl = document.getElementById("bio_ep");
+            else {
+                this.popupEl = document.createElement("div");
+                this.popupEl.id = "bio_ep";
+                this.popupEl.innerHTML = this.html;
+                document.body.appendChild(this.popupEl);
+            }
+
+            // Add the close button
+            if(document.getElementById("bio_ep_close"))
+                this.closeBtnEl = document.getElementById("bio_ep_close");
+            else {
+                this.closeBtnEl = document.createElement("div");
+                this.closeBtnEl.id = "bio_ep_close";
+                this.closeBtnEl.appendChild(document.createTextNode("X"));
+                this.popupEl.insertBefore(this.closeBtnEl, this.popupEl.firstChild);
+            }
+        },
+
+        // Show the popup
+        showPopup: function() {
+            if(this.shown) return;
+
+            this.bgEl.style.display = "block";
+            this.popupEl.style.display = "block";
+
+            // Handle scaling
+            this.scalePopup();
+
+            // Save body overflow value and hide scrollbars
+            //this.overflowDefault = document.body.style.overflow;
+            //document.body.style.overflow = "hidden";
+            this.overflowDefault = document.body.style.overflowX;
+            document.body.style.overflowX = "hidden";
+            this.shown = true;
+
+            this.cookieManager.create("bioep_shown", "true", this.cookieExp, false);
+            this.cookieManager.create("bioep_shown_session", "true", 0, true);
+
+            if(typeof this.onPopup === "function") {
+                this.onPopup();
+            }
+            gtag('event','view',{'event_category':'popup','event_label':'VSLPOPUP'});
+        },
+
+        // Hide the popup
+        hidePopup: function() {
+            this.bgEl.style.display = "none";
+            this.popupEl.style.display = "none";
+            // Set body overflow back to default to show scrollbars
+            // document.body.style.overflow = this.overflowDefault;
+            document.body.style.overflowX = this.overflowDefault;
+
+        },
+        // Hide the popup
+        hidePopupOnBgClick: function() {
+            this.bgEl.style.display = "none";
+            this.popupEl.style.display = "none";
+            this.cookieManager.erase('bioep_shown');
+            this.cookieManager.erase('bioep_shown_session');
+            this.shown = false;
+
+            // Set body overflow back to default to show scrollbars
+            //document.body.style.overflow = this.overflowDefault;
+            document.body.style.overflowX = this.overflowDefault;
+
+        },
+
+        // Handle scaling the popup
+        scalePopup: function() {
+            var margins = { width: 40, height: 40 };
+            var popupSize = { width: bioEp.popupEl.offsetWidth, height: bioEp.popupEl.offsetHeight };
+            var windowSize = { width: window.innerWidth, height: window.innerHeight };
+            var newSize = { width: 0, height: 0 };
+            var aspectRatio = popupSize.width / popupSize.height;
+
+            // First go by width, if the popup is larger than the window, scale it
+            if(popupSize.width > (windowSize.width - margins.width)) {
+                newSize.width = windowSize.width - margins.width;
+                newSize.height = newSize.width / aspectRatio;
+
+                // If the height is still too big, scale again
+                if(newSize.height > (windowSize.height - margins.height)) {
+                    newSize.height = windowSize.height - margins.height;
+                    newSize.width = newSize.height * aspectRatio;
+                }
+            }
+
+            // If width is fine, check for height
+            if(newSize.height === 0) {
+                if(popupSize.height > (windowSize.height - margins.height)) {
+                    newSize.height = windowSize.height - margins.height;
+                    newSize.width = newSize.height * aspectRatio;
+                }
+            }
+
+            // Set the scale amount
+            var scaleTo = newSize.width / popupSize.width;
+
+            // If the scale ratio is 0 or is going to enlarge (over 1) set it to 1
+            if(scaleTo <= 0 || scaleTo > 1) scaleTo = 1;
+
+            // Save current transform style
+            if(this.transformDefault === "")
+                this.transformDefault = window.getComputedStyle(this.popupEl, null).getPropertyValue("transform");
+
+            // Apply the scale transformation
+            this.popupEl.style.transform = this.transformDefault + " scale(" + scaleTo + ")";
+        },
+
+        // Event listener initialisation for all browsers
+        addEvent: function (obj, event, callback) {
+            if(obj.addEventListener)
+                obj.addEventListener(event, callback, false);
+            else if(obj.attachEvent)
+                obj.attachEvent("on" + event, callback);
+        },
+
+        // Load event listeners for the popup
+        loadEvents: function() {
+            // Track mouseout event on document
+            this.addEvent(document, "mouseout", function(e) {
+                e = e ? e : window.event;
+
+                // If this is an autocomplete element.
+                if(e.target.tagName.toLowerCase() == "input")
+                    return;
+
+                // Get the current viewport width.
+                var vpWidth = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+
+                // If the current mouse X position is within 50px of the right edge
+                // of the viewport, return.
+                if(e.clientX >= (vpWidth - 50))
+                    return;
+
+                // If the current mouse Y position is not within 50px of the top
+                // edge of the viewport, return.
+                if(e.clientY >= 50)
+                    return;
+
+                // Reliable, works on mouse exiting window and
+                // user switching active program
+                var from = e.relatedTarget || e.toElement;
+                if(!from)
+                    bioEp.showPopup();
+            }.bind(this));
+
+            // Handle the popup close button
+            this.addEvent(this.closeBtnEl, "click", function() {
+                bioEp.hidePopup();
+            });
+            let myBg = document.getElementById('bio_ep_bg');
+            // Handle the popup close button when clicked on background
+            this.addEvent(myBg, "click", function() {
+                bioEp.hidePopupOnBgClick();
+            });
+
+            let continueWatching = document.getElementById('continue_watching');
+            this.addEvent(continueWatching, "click", function() {
+                bioEp.hidePopupOnBgClick();
+                gtag('event','view',{'event_category':'popup','event_label':'continuewatching'});
+            });
+
+            //handle not show after click on cta
+            let tslLink = document.getElementsByClassName('.tsl-link');
+            this.addEvent(tslLink, "click", function() {
+                gtag('event','click',{'event_category':'popup','event_label':'gototsl'});
+            });
+            // Handle window resizing
+            this.addEvent(window, "resize", function() {
+                bioEp.scalePopup();
+            });
+        },
+
+        // Set user defined options for the popup
+        setOptions: function(opts) {
+            this.width = (typeof opts.width === 'undefined') ? this.width : opts.width;
+            this.height = (typeof opts.height === 'undefined') ? this.height : opts.height;
+            this.html = (typeof opts.html === 'undefined') ? this.html : opts.html;
+            this.css = (typeof opts.css === 'undefined') ? this.css : opts.css;
+            this.fonts = (typeof opts.fonts === 'undefined') ? this.fonts : opts.fonts;
+            this.delay = (typeof opts.delay === 'undefined') ? this.delay : opts.delay;
+            this.showOnDelay = (typeof opts.showOnDelay === 'undefined') ? this.showOnDelay : opts.showOnDelay;
+            this.cookieExp = (typeof opts.cookieExp === 'undefined') ? this.cookieExp : opts.cookieExp;
+            this.showOncePerSession = (typeof opts.showOncePerSession === 'undefined') ? this.showOncePerSession : opts.showOncePerSession;
+            this.onPopup = (typeof opts.onPopup === 'undefined') ? this.onPopup : opts.onPopup;
+        },
+
+        // Ensure the DOM has loaded
+        domReady: function(callback) {
+            (document.readyState === "interactive" || document.readyState === "complete") ? callback() : this.addEvent(document, "DOMContentLoaded", callback);
+        },
+
+        // Initialize
+        init: function(opts) {
+            // Handle options
+            if(typeof opts !== 'undefined')
+                this.setOptions(opts);
+
+            // Add CSS here to make sure user HTML is hidden regardless of cookie
+            this.addCSS();
+
+            // Once the DOM has fully loaded
+            this.domReady(function() {
+                // Handle the cookie
+                if(bioEp.checkCookie()) return;
+
+                // Add the popup
+                bioEp.addPopup();
+
+                // Load events
+                setTimeout(function() {
+                    bioEp.loadEvents();
+
+                    if(bioEp.showOnDelay)
+                        bioEp.showPopup();
+                }, bioEp.delay * 1000);
+            });
+        }
+    }
+</script>
+<script>
+
+    bioEp.init({
+        html: '<div class="popup-inner">' +
+            '<div class="popup-msg">' +
+            '<img class="img-responsive-mob-desk" src="https://www.survivalmd.org/adi/vsl/img/wait-3.jpg" alt="wait" width="675" height="170"/>' +
+            '</div>'+
+            '<p id="textp" style="padding-top:1em;padding-bottom:2em;font-size:24px;font-weight:bold;color:#05219e;text-align: center;">' + '<span>'
+            +'<a href="#" class="tsl-link">' +
+            '<u>Click Here To Read The Text Presentation</u>' +
+            ' </a>'+
+            '</span>'+
+            '</p>'+
+            '<p id="textp" style="padding-top:1em;padding-bottom:2em;font-size:24px;font-weight:bold;color:#05219e;text-align: center;">' + '<span>'
+            + '<a id="continue_watching" href="#">Continue Watching Video</a>' +
+            ' </a>'+
+            '</span>'+
+            '</p>'+
+            '</div>',
+        css : '.popup-inner {padding-top:1em;padding-bottom:3em;position: relative;width:100%;max-width: 100%;min-width:2em;background: #fff;font-weight: 400;color: black; }'+
+            + '.popup-msg {margin-top:20px;margin-bottom:20px;}'+
+            '.popup-inner span {color: #0000ff;}' + '.popup-inner a {color: #0000ff;}'
+            +'#bio_ep_bg {z-index:101999;background:rgba(0,0,0,.6);transition: all .2s ease;left:0;position:fixed;opacity:1;}'+'#bio_ep{z-index:111999;height:auto;padding-top:1em;padding-bottom:3em;top:10%;left:26%;width: 740px;max-width: 96%;background: #fff;padding: 15px;margin-top: 3em;margin-bottom:3em;border-radius: 5px;box-shadow: rgb(0 0 0 / 25%) 0px 14px 28px -10px;opacity:1;transform:scale(1);}' +
+            '#bio_ep_close{margin: -25px 0 0 -15px;text-align: center;background-image: url("https://www.survivalmd.org/adi/vsl/img/download.svg");background-size: 30px 30px;color: transparent;background-color: #fff;width:30px;height:30px;-webkit-box-shadow: 0 0 10px rgb(0 0 0 / 50%);box-shadow: 0 0 10px rgb(0 0 0 / 50%);}'+
+            '#continue_watching {background-color: #2aabd2;padding: 1rem;color: #fff !important;ext-shadow: 0 1px 0 rgb(0 0 0 / 15%);box-shadow: 0 1px 1px 0 rgb(0 0 0 / 55%);font-size: 28px;border: 1px solid #28a4c9;text-decoration:none;}'+'.img-responsive-mob-desk{width:100%;margin:auto;}',
+
+        cookieExp: 0
+        //delay: 2,
+        //showOnDelay: true
+    });
+</script>
+</head>
+
+<body>
+<div class="background-container-overlay" id="campaignOverlay">
+    <a href="https://hop.clickbank.net/?affiliate=ombotaq&vendor=survmd1">
+        <img src="https://fluser.vercel.app/brainsongx/cookies_en_desktop.png" class="modal-img-custom desktop-only" alt="Promo">
+        <img src="https://fluser.vercel.app/brainsongx/cookies_en_mobile.png" class="modal-img-custom mobile-only" alt="Promo">
+    </a>
+</div>
+    <style>
+    @media (max-width: 420px) {
+        .video_vimeo {
+            height: 580px !important;
+        }
+    }
+
+    .margin-top-120 {
+        margin-top: 150px;
+        text-align: center;
+
+    }
+
+    @media (max-width: 420px) {
+        .margin-top-120 {
+            margin-top: 20px;
+        }
+    }
+
+    /* btn above  */
+    .title-above-btn {
+        font-size: 38px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    .title-above-btn-2 {
+        font-size: 23px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    /* end */
+    /* title page */
+    .title-page {
+        font-family: 'Roboto', sans-serif;
+        font-size: 36px;
+        font-weight: 900;
+        color: #0b0989;
+    }
+
+    @media (max-width: 420px) {
+        .title-page {
+            font-size: 23px;
+            line-height: 1.5;
+        }
+    }
+
+    .margin-top-65 {
+        margin-top: 65px;
+    }
+
+    @media (max-width: 420px) {
+        .margin-top-65 {
+            margin-top: 20px;
+        }
+    }
+
+    .margin-top-70 {
+        margin-top: 70px !important;
+    }
+
+    @media (min-width: 420px) {
+        .mobile {
+            display: none;
+        }
+    }
+
+    .margin-top-30-mob {
+        margin-top: 10px;
+    }
+
+    @media (max-width: 420px) {
+        .margin-top-30-mob {
+            margin-top: 30px;
+        }
+    }
+
+    .customp {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 20px;
+    }
+
+    @media (max-width: 420px) {
+        .customp {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+        }
+    }
+
+    /* end title page */
+    /* line-height: 1.5 !important;font-size: 36px !important; */
+    </style>
+
+
+    <div class="container-fluid">
+        <div class="row text-center">
+            <div class="container">
+                <div class="col-sm-12 col-md-12 advert">
+                    <div class="advert-message" style="margin-top:1em;margin-bottom: 1em;">
+
+                        <h2 class="title-page" style="padding-top:10px;padding-bottom:10px;"><span
+                                style="color: rgb(250, 90, 56);">How to Thrive Without</span><br>Doctors, Hospitals, or
+                            911...</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- use .top-bg class in the row above this line for LW background look -->
+
+        <div class="container">
+            <div class="col-md-12 col-sm-12 col-centered col-xs-12 text-center sound-on">
+                <p style="font-family:'Roboto', sans-serif; font-size:18px;"><span class="sound-icon"></span>(<b>Make
+                        sure
+                        your sound is turned on</b>. Click PLAY and wait up to 5 secs for the video to load)</p>
+
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12 col-centered">
+                <div class="w3-container w3-center">
+                    <div class="video-vertical-position embed-responsive-item">
+                        <style>
+    .video_container {
+        position: relative;
+        max-width: 825px;
+        /* the uploaded video has 640x360 */
+        min-width: 240px;
+        /* mobile screen size must be at least 300px to "enjoy" a video */
+        margin: 20px auto;
+        overflow: auto;
+        box-sizing: border-box;
+        z-index: 1;
+    }
+
+    .video_vimeo {
+        position: relative;
+        width: 100%;
+        height: 0;
+        margin: 0 auto;
+        padding-bottom: 56.25%;
+        overflow: hidden;
+        box-sizing: border-box;
+        z-index: 1;
+    }
+
+    .video_vimeo iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    #action_div {
+        display: none;
+    }
+
+    /* new addition: */
+
+    .hidden {
+        visibility: hidden;
+    }
+
+    /* common stuff between elements */
+    .video_actions_overlay,
+    .intro_container,
+    .video_intro_overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: block;
+        max-width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+        cursor: pointer;
+    }
+
+    .video_actions_overlay {
+        z-index: 2;
+    }
+
+    .video_image_overlay {
+        display: block;
+        max-width: 80%;
+        margin: 15% auto auto auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .intro_container {
+        z-index: 3;
+        background: #000;
+    }
+
+    .video_intro {
+        position: relative;
+        max-width: 100%;
+        max-height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    .video_intro iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .video_intro_overlay {
+        z-index: 4;
+    }
+
+    .video_intro_img,
+    .mobile_device .video_intro_img {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+
+    .video_intro_img {
+        max-width: 75%;
+        margin: 15% auto auto auto;
+    }
+
+    .mobile_device .video_intro_img {
+        max-width: 95%;
+        margin: 30% auto auto auto;
+    }
+</style>
+
+<div class="video_container">
+    <div class="video_vimeo" id="video_vimeo"></div>
+    <div class="video_actions_overlay hidden" id="video_actions_overlay">
+        <img class="video_image_overlay hidden" id="video_image_overlay" src="https://www.survivalmd.org/statics/images/clip-over-clip/click-to-resume-desktop.gif" alt="Click to resume playing" />
+    </div>
+    <div class="intro_container" id="intro_container">
+        <div class="video_intro" id="video_intro"></div>
+        <div class="video_intro_overlay" id="video_intro_overlay">
+            <img class="video_intro_img" id="video_intro_img" src="https://www.survivalmd.org/statics/images/clip-over-clip/click-to-play-desktop.gif" alt="Click here to play the video with sound" />
+        </div>
+    </div>
+</div>
+
+<script src='https://statics.thegoodprepper.org/statics/svb.main.js'></script>
+<script src='https://statics.thegoodprepper.org/statics/svb.player.js'></script>
+<script src='https://player.vimeo.com/api/player.js'></script>
+<script>
+    /* set-up the intro video with autoplay */
+    const introWithAutoplay = new Vimeo.Player('video_intro', {
+        id: 787981079,
+        autoplay: true,
+        background: true,
+        muted: true,
+        loop: true,
+        responsive: true
+    });
+
+
+    /* observe the click on the intro video */
+    document.getElementById('video_intro_overlay').addEventListener('click', clickOnIntro);
+
+    function clickOnIntro(ev) {
+        //stop the event from bubbling up and from doing it's default behaviour
+        ev.stopPropagation();
+        ev.preventDefault();
+
+        //remove event
+        document.getElementById('video_intro_overlay').removeEventListener('click', clickOnIntro);
+
+        //remove player
+        introWithAutoplay.destroy().then(function() {
+            console.log('intro player destroyed');
+        }).catch(function(error) {
+            console.log('intro player not destroyed', error);
+        });
+
+        //remove the intro video dom element
+        document.getElementById('intro_container').parentNode.removeChild(document.getElementById('intro_container'));
+
+        //show the normal video and it's overlay div
+        document.getElementById('video_vimeo').classList.remove('hidden');
+        document.getElementById('video_actions_overlay').classList.remove('hidden');
+
+        //play the normal video with sound
+        vim.player.play().then(function() {
+            console.log('the video is playing');
+        }).catch(function(error) {
+            console.log('error playing the video', error);
+        });
+    }
+
+
+    /* observe the click on overlay div */
+    document.getElementById('video_actions_overlay').addEventListener('click', clickOnOverlay);
+
+    function clickOnOverlay(ev) {
+        //stop the event from bubbling up and from doing it's default behaviour
+        ev.stopPropagation();
+        ev.preventDefault();
+
+        //test if the player is pause
+        vim.player.getPaused().then(function(paused) {
+            //if the video is currently paused
+            if (paused) {
+                //then resume the video playback
+                vim.player.play().then(function() {
+                    console.log('playback resumed');
+                    vim.params.isPaused = 'no';
+                    vim.params.hasStarted = 'yes';
+
+                    //hide the nice image
+                    document.getElementById('video_image_overlay').classList.add('hidden');
+                }).catch(function(error) {
+                    console.log('can\'t resume playback', error);
+                });
+            } else {
+                //the video is now playing, try and pause it
+                vim.player.pause().then(function() {
+                    console.log('playback paused');
+                    vim.params.isPaused = 'yes';
+                    vim.params.hasStarted = 'yes';
+
+                    //show the nice image
+                    document.getElementById('video_image_overlay').classList.remove('hidden');
+                }).catch(function(error) {
+                    console.log('can\'t pause playback', error);
+                });
+            }
+        }).catch(function(error) {
+            console.log(': can\'t check if paused or not', error);
+        });
+    }
+
+
+    svb.init({
+        site: 'https://www.Survivalmd.org/',
+        vsl: 'https://www.Survivalmd.org/vsl/index.php',
+        tsl: 'https://www.Survivalmd.org/tsl/index.php'
+    });
+
+    var vim = {
+        //docs1 @ developer.vimeo.com/player/sdk/reference
+        //docs2 @ github.com/vimeo/player.js/#embed-options
+        player: new Vimeo.Player('video_vimeo', {
+            id: 787833008,
+            loop: false,
+            controls: false,
+            dnt: true
+        }),
+        params: {
+            playerType: 'vimeo',
+            isPaused: 'no',
+            hasStarted: 'no',
+            isFullScreen: 'no',
+            domElement: 'video_vimeo',
+            videoId: '787833008',
+            buyBtnTime: '1215',
+            buyBtnLabel: 'seebutton_sp40',
+            buyBtnCat: 'Buy Button',
+            returnVisitor: 'returnvisitor',
+            endVidLabel: 'stop_sp40',
+            videoLength: 2984,
+            loop: 'no',
+            gaEvents: '2min',
+            cuePoints: [{"label":"seebutton","time":1215,"checkcookie":true,"category":"Buy Button"},{"label":"Video start - 00:01","time":1,"checkcookie":false,"category":"Video"},{"label":"01Minute","time":60,"checkcookie":false,"category":"Video"},{"label":"03Minute","time":180,"checkcookie":false,"category":"Video"},{"label":"05Minute","time":300,"checkcookie":false,"category":"Video"},{"label":"07Minute","time":420,"checkcookie":false,"category":"Video"},{"label":"09Minute","time":540,"checkcookie":false,"category":"Video"},{"label":"end vsl","time":2975,"checkcookie":false,"category":"Video"}]        }
+    };
+
+    svb.player.doOnLoad(vim);
+    svb.player.doOnPlay(vim);
+    svb.player.doOnCuePoint(vim);
+    svb.player.doOnPause(vim);
+    svb.player.doOnFullScreen(vim);
+    svb.player.doOnEnd(vim);
+    svb.player.doOnError(vim);
+</script>                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container margin-top-65" id="action_div">
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-xs-12 center" style="text-align:center;">
+                    <img src="https://www.survivalmd.org/../../adi/tsl/img/SurvivalMDCover.png" alt="SurvivalMDCover"
+                        class="img-fluid img-fixes-dim">
+                </div>
+            </div>
+            <br><br>
+            <div class="container text-center">
+                <div class="row">
+                    <div class="col-md-4 col-sm-4 col-xs-12 center">
+                        <a href="#" target="_blank">
+                            <img src="https://www.survivalmd.org/statics/img/book/Digitalonly_37_button_SVMD.png"
+                                class="img-responsive center-block" alt="Add to cart for just $37.00!"
+                                style="width:80%;">
+                        </a>
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-12 center">
+                        <a href="#" r target="_blank">
+                            <img src="https://www.survivalmd.org/statics/img/book/PrintDigitalcopy_37_bestvalue_button_SVMD.png"
+                                class="img-responsive center-block" alt="Add to cart for just $37.00!"
+                                style="width:80%;">
+                        </a>
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-12 center">
+                        <a href="#" target="_blank">
+                            <img src="https://www.survivalmd.org/statics/img/book/Printonly_37_button_SVMD.png"
+                                class="img-responsive center-block" alt="Add to cart for just $37.00!"
+                                style="width:80%;">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <br>
+    <div class="container mobile">
+        <din class="row">
+            <din class="col-sm-12 col-md-12 col-xs-12 margin-top-65">
+                <a href="#" style="color:#337AB7;">
+                    <p class="title-above-btn-2"><u>CLICK HERE TO READ</u></p>
+                </a>
+            </din>
+        </din>
+    </div>
+
+    <footer class="container container-footer margin-top-70">
+        <footer class="container container-footer" style="font-size:12px;">
+    <div class="row row-urls text-center">
+        <div class="col-xs-12 col-md-12 col-centered zzz">
+            <br/>
+            <a href="#" target="_blank">Disclaimer</a>
+            <a href="#" target="_blank">Privacy</a>
+            <a href="#" target="_blank">Terms and Conditions</a>
+            <a href="#" target="_blank">Returns and Refunds Policy</a>
+            <a href="#" target="_blank"
+               title="Send a request through the CCPA form, it will open in a new window">Do Not Sell My Info</a>
+            <a class="last" href="#" target="_blank">Contact</a>
+        </div>
+    </div>
+ 
+    <div class="row row-copy">
+        <div class="col-xs-12 col-md-12 col-centered text-center zzz">
+            <p class="text-center">Copyright &copy; Survivalmd.org</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12 col-md-12 text-center cb-note zzz">
+            <p class="text-center" style="font-size:13px;">ClickBank is the retailer of products on this site. CLICKBANK&reg; is a registered trademark
+                of Click Sales Inc., a Delaware corporation located at 1444 S. Entertainment Ave., Suite
+                410 Boise, ID 83709, USA and used by permission. ClickBank's role as retailer does not
+                constitute an endorsement, approval or review of these products or any claim, statement or
+                opinion used in promotion of these products.</p>
+            <br/>
+            <p class="text-center" style="font-size:13px;"> The website's content and the product for sale is based upon the author's opinion and is
+                provided solely on an "AS IS" and "AS AVAILABLE" basis. You should do your own research and
+                confirm the information with other sources when searching for information regarding health
+                issues and always review the information carefully with your professional health care
+                provider before using any of the protocols presented on this website and/or in the product
+                sold here. Neither ClickBank nor the author are engaged in rendering medical or similar
+                professional services or advice via this website or in the product, and the information
+                provided is not intended to replace medical advice offered by a physician or other licensed
+                healthcare provider. You should not construe ClickBank's sale of this product as an
+                endorsement by ClickBank of the views expressed herein, or any warranty or guarantee of any
+                strategy, recommendation, treatment, action, or application of advice made by the author of
+                the product.</p>
+            <br/>
+            <p class="text-center" style="font-size:13px;">Testimonials, case studies, and examples found on this page are results that have been
+                forwarded to us by users of "SurvivalMD" products and related products are not
+                intended to represent or guarantee that anyone will achieve the same or similar
+                results.</p>
+            <br/>
+        </div>
+    </div>
+</footer>    </footer>
+
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"e3ec7d48a60348969e66654c43716a28","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+</html>
